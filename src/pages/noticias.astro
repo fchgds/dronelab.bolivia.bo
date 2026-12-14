@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const posts = await getCollection('blog');
+const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
 const sortedPosts = posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const featuredPost = sortedPosts[0];
 const restPosts = sortedPosts.slice(1);
@@ -23,10 +23,10 @@ const isPlaceholder = (img: string) => !img || img.includes('logo');
       <div class="container-wide" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem;">
         <div>
           <span style="display: block; margin-bottom: 1rem; font-size: var(--font-xs); font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-brand);">Noticias y Proyectos</span>
-          <h1 style="color: var(--color-text); margin: 0;">Lo ultimo de<br/>Drone Lab Bolivia</h1>
+          <h1 style="color: var(--color-text); margin: 0;">Lo último de<br/>Drone Lab Bolivia</h1>
         </div>
         <p style="font-size: var(--font-base); color: var(--color-muted); max-width: 24rem; line-height: 1.7;">
-          Descubre nuestros proyectos de campo, eventos y avances en tecnologia drone.
+          Descubre nuestros proyectos de campo, eventos y avances en tecnología drone.
         </p>
       </div>
     </header>
@@ -35,7 +35,7 @@ const isPlaceholder = (img: string) => !img || img.includes('logo');
     {featuredPost && (
       <section style="padding: 4rem 0; border-bottom: 1px solid var(--color-border);">
         <div class="container-wide">
-          <p style="font-size: var(--font-xs); font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-muted); margin-bottom: 1.5rem;">Articulo destacado</p>
+          <p style="font-size: var(--font-xs); font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-muted); margin-bottom: 1.5rem;">Artículo destacado</p>
 
           <a href={`/${featuredPost.slug}`} class="card" style="display: grid; grid-template-columns: 1fr; gap: 0; text-decoration: none; overflow: hidden; border-radius: 1.5rem;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;" class="featured-grid">
@@ -60,7 +60,7 @@ const isPlaceholder = (img: string) => !img || img.includes('logo');
                     {featuredPost.data.category}
                   </span>
                   <time style="font-size: var(--font-xs); font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.08em;" datetime={featuredPost.data.date.toISOString()}>
-                    {featuredPost.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })}
+                    {featuredPost.data.date.toLocaleDateString('es-ES', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}
                   </time>
                 </div>
                 <h2 style="color: var(--color-text); margin-bottom: 1rem; font-size: var(--font-xl); line-height: 1.25;">
@@ -70,7 +70,7 @@ const isPlaceholder = (img: string) => !img || img.includes('logo');
                   {featuredPost.body.split('\n').find(line => line.trim().length > 50)?.substring(0, 180)}...
                 </p>
                 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: var(--font-xs); font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-brand);">
-                  Leer mas
+                  Leer más
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </span>
               </div>
@@ -83,7 +83,7 @@ const isPlaceholder = (img: string) => !img || img.includes('logo');
     <!-- Post Grid -->
     <section style="padding: 4rem 0;">
       <div class="container-wide">
-        <p style="font-size: var(--font-xs); font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-muted); margin-bottom: 2.5rem;">Todos los articulos</p>
+        <p style="font-size: var(--font-xs); font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-muted); margin-bottom: 2.5rem;">Todos los artículos</p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
           {restPosts.map(post => (
@@ -110,7 +110,7 @@ const isPlaceholder = (img: string) => !img || img.includes('logo');
                     {post.data.category}
                   </span>
                   <time style="font-size: 0.65rem; color: var(--color-muted); font-weight: 700;" datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString('es-ES', { month: 'short', day: 'numeric', year: 'numeric' })}
+                    {post.data.date.toLocaleDateString('es-ES', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })}
                   </time>
                 </div>
 
@@ -123,7 +123,7 @@ const isPlaceholder = (img: string) => !img || img.includes('logo');
                 </p>
 
                 <a href={`/${post.slug}`} style="margin-top: 0.5rem; display: inline-flex; align-items: center; gap: 6px; font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-brand);">
-                  Leer mas
+                  Leer más
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>

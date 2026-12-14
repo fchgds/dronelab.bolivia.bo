@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.map(post => ({
     params: { slug: post.slug },
     props: { post },
@@ -37,7 +37,7 @@ const isPlaceholder = !post.data.featuredImage || post.data.featuredImage.includ
             {post.data.category}
           </span>
           <time style="color: var(--color-muted); font-size: var(--font-xs); font-weight: 700;" datetime={post.data.date.toISOString()}>
-            {post.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
+            {post.data.date.toLocaleDateString('es-ES', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}
           </time>
         </div>
 

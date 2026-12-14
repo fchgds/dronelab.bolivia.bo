@@ -10,6 +10,7 @@ const blog = defineCollection({
         featuredImage: z.string(),
         featuredImageAlt: z.string().default(''),
         excerpt: z.string().optional(),
+        draft: z.boolean().default(false),
     }),
 });
 
